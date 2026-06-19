@@ -1,0 +1,409 @@
+/* ==========================================================================
+   1. RESET & VARIABLES (Setting up the clean aesthetic)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #fdfbf7;        /* Soft, warm cream background */
+    --text-main: #2c2523;       /* Deep espresso charcoal for soft contrast */
+    --accent-gold: #c5a880;     /* Muted elegant gold */
+    --accent-rose: #b07d72;     /* Dusty, sophisticated rose */
+    --card-bg: #ffffff;         /* Pure white for crisp modules */
+    --shadow-soft: 0 10px 30px rgba(44, 37, 35, 0.05); /* Gentle depth */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    font-weight: 300;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+    margin: 5rem auto;
+    width: 60%;
+}
+
+/* ==========================================================================
+   2. HERO HEADER SECTION
+   ========================================================================== */
+.hero-section {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    background: radial-gradient(circle, rgba(253,251,247,1) 0%, rgba(244,238,229,1) 100%);
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    animation: fadeInDown 1.2s ease-out;
+}
+
+.hero-section p {
+    font-size: 1.1rem;
+    color: var(--accent-rose);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+    animation: fadeInUp 1.2s ease-out;
+}
+
+/* ==========================================================================
+   3. SECTION 1: THE 7-MONTH TIMELINE (Flexbox Layout)
+   ========================================================================== */
+.timeline-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.timeline-container h2, 
+.dispenser-section h2, 
+.quiz-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--text-main);
+    position: relative;
+}
+
+/* Elegant line accent under section headers */
+.timeline-container h2::after,
+.dispenser-section h2::after,
+.quiz-section h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background-color: var(--accent-gold);
+    margin: 0.8rem auto 0 auto;
+}
+
+.timeline-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(197, 168, 128, 0.2);
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-radius: 4px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(44, 37, 35, 0.08);
+}
+
+.timeline-card h3 {
+    font-size: 1.8rem;
+    color: var(--accent-rose);
+    margin-bottom: 1rem;
+}
+
+.timeline-card p {
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   4. SECTION 2: THE REASON DISPENSER & CLASSY BUTTONS
+   ========================================================================== */
+.dispenser-section, .quiz-section {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+.dispenser-box {
+    background: var(--card-bg);
+    border: 1px solid rgba(197, 168, 128, 0.2);
+    padding: 3rem 2rem;
+    border-radius: 4px;
+    box-shadow: var(--shadow-soft);
+}
+
+#reason-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    min-height: 60px; /* Prevents layout jumping when text changes */
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The Core Elegant Button Style */
+button {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--accent-gold);
+    padding: 0.8rem 2rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--text-main);
+    color: var(--bg-color);
+    border-color: var(--text-main);
+}
+
+/* ==========================================================================
+   5. SECTION 3: QUIZ & HIDDEN LOVE LETTER
+   ========================================================================== */
+#quiz-container {
+    background: var(--card-bg);
+    border: 1px solid rgba(197, 168, 128, 0.2);
+    padding: 3rem 2rem;
+    border-radius: 4px;
+    box-shadow: var(--shadow-soft);
+}
+
+#question-text {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Specific styling override for quiz choices to stack beautifully */
+.quiz-choice {
+    width: 100%;
+    padding: 1rem;
+}
+
+/* Classy styling for the revealed final love letter */
+#love-letter {
+    background: #fffbf9;
+    border: 1px solid rgba(176, 125, 114, 0.3);
+    padding: 4rem 3rem;
+    border-radius: 4px;
+    box-shadow: var(--shadow-soft);
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+#love-letter h2 {
+    color: var(--accent-rose);
+    margin-bottom: 1.5rem;
+}
+
+#love-letter p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    text-align: left;
+    white-space: pre-line; /* Keeps paragraph line breaks intact */
+}
+
+/* ==========================================================================
+   6. SIMPLE ANIMATIONS
+   ========================================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Container to hold the floating elements */
+body {
+    position: relative;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -10px;
+    color: rgba(176, 125, 114, 0.4); /* Matches your classy dusty rose color */
+    font-size: 1.2rem;
+    user-select: none;
+    pointer-events: none;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-105vh) translateX(50px) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+
+
+
+#welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #fdfbf7; /* Matches your classy cream background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Ensures it sits on top of everything else */
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 2rem;
+}
+
+.overlay-content h1 {
+    font-size: 2.5rem;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+}
+
+.overlay-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--accent-rose);
+    margin-bottom: 2.5rem;
+}
+
+
+/* ==========================================================================
+   CLASSY FOOTER STYLING
+   ========================================================================== */
+.classy-footer {
+    background-color: #f5f0e6; /* Slightly darker warm cream for subtle contrast */
+    text-align: center;
+    padding: 4rem 2rem 3rem 2rem;
+    margin-top: 5rem;
+    border-top: 1px solid rgba(197, 168, 128, 0.2);
+}
+
+.footer-signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--accent-rose);
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.footer-date {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #8c827e; /* Soft muted grey-brown */
+    margin-bottom: 1.5rem;
+}
+
+.scroll-top-link {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    text-decoration: none;
+    display: inline-block;
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.scroll-top-link:hover {
+    color: var(--accent-gold);
+    border-bottom: 1px solid var(--accent-gold);
+}
+
+
+/* ==========================================================================
+   CLASSY FOOTER ICONS
+   ========================================================================== */
+.footer-socials {
+    margin: 1.5rem 0 2rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px; /* Generous spacing so it looks clean */
+}
+
+.social-icon-link {
+    color: var(--text-main);
+    font-size: 1.5rem; /* Makes the icons perfectly legible but not too loud */
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+    display: inline-block;
+}
+
+/* Elegant visual pop when she hovers over the icons */
+.social-icon-link:hover {
+    color: var(--accent-rose);
+    transform: translateY(-3px); /* Gentle lift effect */
+}
+
+
+
+/* ==========================================================================
+   TYPEWRITER EFFECT STYLING
+   ========================================================================== */
+#typewriter-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2.5rem;
+    text-align: left;
+    white-space: pre-line; /* Keeps your paragraph line breaks perfectly intact */
+    border-right: 2px solid var(--accent-rose); /* The typing cursor */
+    animation: blinkCursor 0.8s step-end infinite;
+    display: inline-block;
+    padding-right: 5px;
+}
+
+@keyframes blinkCursor {
+    from, to { border-color: transparent }
+    50% { border-color: var(--accent-rose); }
+}
